@@ -1,0 +1,11 @@
+# Exact versions used for the reported runs are pinned in configs/env.lock.
+# The ranges below are what the code is tested against; a run that reproduces
+# the tables must use the lock file.
+torch>=2.1,<2.3
+torchvision>=0.16,<0.19
+numpy>=1.24,<2.0
+opencv-python>=4.8,<4.10
+pillow>=10.0
+pyyaml>=6.0
+scipy>=1.10
+ultralytics==8.3.0

@@ -1,0 +1,22 @@
+# Baseline of Table 11: the official YOLO26-N detector, instantiated from the
+# upstream model definition (lwdpcb/models/baseline.py) with the upstream head,
+# so its parameters and FLOPs are those of the real baseline and not those of
+# this model with four branches removed.  Official nano scaling is depth 0.50
+# and width 0.25; the entries below are the ones used to instantiate it.
+name: yolo26n-baseline
+num_classes: 6
+imgsz: 640
+backbone:
+  type: official_yolo26n
+  depth: 0.50
+  width: 0.25
+  weights: yolo26n.pt
+  wavelet: false
+neck_width: 64
+num_boxes: 100
+strides: [8, 16, 32]
+use_dcbg: false
+use_dyn: false
+loss_weights:
+  sadf: 1.0
+  dcbg: 0.0

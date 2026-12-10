@@ -1,0 +1,26 @@
+# Complete model of the manuscript: wavelet pooling in the backbone, DCBG
+# refinement, DCNv3-DH scoring head and the SADF box loss.
+name: lwdpcb-full
+num_classes: 6
+imgsz: 640
+
+backbone:
+  type: official_yolo26n
+  depth: 0.50
+  width: 0.25
+  weights: yolo26n.pt        # COCO detection checkpoint, see Section 3.2
+  wavelet: true
+
+neck_width: 64
+num_boxes: 100
+strides: [8, 16, 32]
+inference_taus: [100, 75, 50, 25]
+
+use_dcbg: true
+use_dyn: true
+
+sadf_lambda: 1.0
+sadf_mu: 3.0
+loss_weights:
+  sadf: 1.0
+  dcbg: 0.5

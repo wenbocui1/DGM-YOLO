@@ -1,0 +1,19 @@
+{
+  "_comment": "Novel-class indices follow the order in which the two datasets are enumerated in Section 4.1. PKU: 0 missing hole, 1 mouse bite, 2 open circuit, 3 short, 4 spur, 5 spurious copper. DeepPCB: 0 open, 1 short, 2 mouse bite, 3 spur, 4 spurious copper, 5 pinhole. Split 3 therefore uses {0, 3} for PKU, which is missing hole and short, matching the text; earlier releases stored {0, 4} for this split.",
+  "pku": {
+    "classes": ["missing_hole", "mouse_bite", "open_circuit", "short", "spur", "spurious_copper"],
+    "splits": {
+      "1": {"base": [0, 2, 3, 5], "novel": [1, 4]},
+      "2": {"base": [0, 3, 4, 5], "novel": [1, 2]},
+      "3": {"base": [1, 2, 4, 5], "novel": [0, 3]}
+    }
+  },
+  "deeppcb": {
+    "classes": ["open", "short", "mouse_bite", "spur", "spurious_copper", "pinhole"],
+    "splits": {
+      "1": {"base": [0, 2, 3, 5], "novel": [1, 4]},
+      "2": {"base": [0, 3, 4, 5], "novel": [1, 2]},
+      "3": {"base": [1, 2, 4, 5], "novel": [0, 3]}
+    }
+  }
+}
